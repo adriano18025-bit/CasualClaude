@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ─────────────────────────────────────── */
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-dm-sans:  'DM Sans', system-ui, sans-serif;
+  --primary:       #FF1A5E;
+  --bg-base:       #0D0608;
+  --bg-surface:    #150A0F;
+  --transition:    0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0D0608;
+  color: #F5EEF1;
+  font-family: var(--font-dm-sans);
+  min-height: 100dvh;
+  /* Noise texture overlay */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,26,94,0.08) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0D0608; }
+::-webkit-scrollbar-thumb { background: #3D1F2B; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #FF1A5E; }
+
+/* ── Selection ──────────────────────────────────────────── */
+::selection {
+  background: rgba(255, 26, 94, 0.3);
+  color: #F5EEF1;
+}
+
+/* ── Utility classes ────────────────────────────────────── */
+@layer components {
+
+  /* Input base — bottom border style */
+  .input-base {
+    @apply w-full bg-transparent border-0 border-b border-border-medium
+           text-text-primary placeholder-text-muted
+           py-3 px-0 text-sm font-body
+           focus:outline-none focus:border-primary
+           transition-colors duration-200;
+  }
+
+  .input-base:focus ~ .input-label,
+  .input-base:not(:placeholder-shown) ~ .input-label {
+    @apply text-xs -translate-y-5 text-primary;
+  }
+
+  /* Btn primary */
+  .btn-primary {
+    @apply w-full py-3.5 px-6 rounded-xl font-body font-semibold text-sm
+           bg-gradient-primary text-white
+           hover:shadow-glow-sm active:scale-[0.98]
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Btn ghost */
+  .btn-ghost {
+    @apply py-3 px-6 rounded-xl font-body font-medium text-sm
+           border border-border-medium text-text-secondary
+           hover:border-primary hover:text-text-primary
+           transition-all duration-200;
+  }
+
+  /* Card surface */
+  .card-surface {
+    @apply bg-bg-surface border border-border-subtle rounded-2xl;
+  }
+
+  /* Auth container */
+  .auth-container {
+    @apply min-h-dvh flex items-center justify-center px-4 py-12;
+  }
+
+  /* Auth card */
+  .auth-card {
+    @apply w-full max-w-md card-surface p-8 md:p-10
+           shadow-card animate-scale-in;
+  }
+
+  /* Divider with text */
+  .divider-text {
+    @apply flex items-center gap-4 text-xs text-text-muted uppercase tracking-widest;
+  }
+  .divider-text::before,
+  .divider-text::after {
+    content: '';
+    @apply flex-1 h-px bg-border-subtle;
+  }
+
+  /* Social button */
+  .btn-social {
+    @apply w-full flex items-center justify-center gap-3
+           py-3 px-4 rounded-xl
+           border border-border-medium bg-bg-elevated
+           text-text-primary text-sm font-medium
+           hover:border-border-strong hover:bg-bg-elevated
+           transition-all duration-200 active:scale-[0.98];
+  }
+}
+
+/* ── Opacity for staggered animations ──────────────────── */
+.animate-fade-up  { opacity: 0; }
+.animate-fade-up.running { animation: fadeUp 0.5s ease forwards; }
